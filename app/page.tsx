@@ -39,8 +39,13 @@ export default function Home() {
     setReading(""); setDrawn([]); setStage("draw");
   }
   function shuffleCards() {
-    const shuffled = [...tarotDeck].sort(()=>Math.random()-.5);
-    setDrawn(shuffled.slice(0,count).map(card=>({...card,reversedDraw:Math.random()<0.5})));
+    // Fisher–Yates: 78장 전체를 편향 없이 섞고 중복 없이 선택합니다.
+    const shuffled = [...tarotDeck];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    setDrawn(shuffled.slice(0, count).map(card => ({ ...card, reversedDraw: Math.random() < 0.5 })));
   }
   async function makeReading() {
     if (selected.length !== count) return;
@@ -63,7 +68,7 @@ export default function Home() {
     else { setUserEmail(email); setAuthMessage(modal === "signup" ? "가입 확인 메일을 보냈어요. 이메일을 확인해 주세요." : "로그인했어요."); if (modal === "login") setModal(null); }
   }
 
-  return <main className="min-h-screen overflow-hidden">
+  return <main className="moonora-night min-h-screen overflow-hidden">
     <div className="pointer-events-none fixed inset-0 -z-10">
       <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#eee7ff] blur-3xl opacity-70"/>
       <div className="absolute -right-24 top-72 h-96 w-96 rounded-full bg-[#f8eaf4] blur-3xl opacity-60"/>

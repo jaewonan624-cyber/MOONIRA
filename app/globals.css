@@ -2,9 +2,72 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light; }
+:root { color-scheme: dark; }
 * { box-sizing: border-box; }
-body { margin:0; background:#fbf9ff; color:#29243b; font-family: ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:#090817; color:#f8f3ff; font-family: ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
 button,input,textarea { font:inherit; }
 button { cursor:pointer; }
-::selection { background:#e7defe; }
+::selection { background:#b99a62; color:#120f1e; }
+
+/* MOONORA — moonlit editorial tarot identity */
+.moonora-night {
+  --moon-gold:#d8bd83; --moon-lilac:#b9a4df; --moon-ink:#100d20;
+  color:#f8f3ff;
+  background:
+    radial-gradient(ellipse at 50% -12%, rgba(112,83,153,.34), transparent 42%),
+    radial-gradient(circle at 8% 28%, rgba(91,73,142,.18), transparent 25%),
+    radial-gradient(circle at 92% 58%, rgba(125,79,111,.16), transparent 24%),
+    linear-gradient(180deg,#0b0919 0%,#151027 48%,#0b0918 100%);
+  min-height:100vh;
+  position:relative;
+  isolation:isolate;
+}
+.moonora-night:before {
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.38;
+  background-image:radial-gradient(1px 1px at 8% 12%,#fff 98%,transparent),radial-gradient(1px 1px at 76% 18%,#e7d6ad 98%,transparent),radial-gradient(1px 1px at 42% 35%,#fff 98%,transparent),radial-gradient(1px 1px at 91% 43%,#fff 98%,transparent),radial-gradient(1px 1px at 18% 67%,#d8c4ff 98%,transparent),radial-gradient(1px 1px at 68% 78%,#fff 98%,transparent),radial-gradient(1px 1px at 34% 91%,#fff 98%,transparent);
+}
+.moonora-night header { border-bottom:1px solid rgba(221,202,160,.12); }
+.moonora-night header button:first-child span:first-child { background:linear-gradient(145deg,#d8bd83,#8f7448)!important; color:#171126!important; box-shadow:0 0 28px rgba(216,189,131,.18); }
+.moonora-night header button:first-child span:nth-child(2) span:first-child { color:#f6e9c9!important; letter-spacing:.2em; }
+.moonora-night header button:first-child span:nth-child(2) span:last-child { color:#b5a8c8!important; }
+.moonora-night header nav a { color:#c8bdd8!important; }
+.moonora-night header button { color:#e9e0f5; }
+.moonora-night h1,.moonora-night h2,.moonora-night h3 { color:#fbf6ff; }
+.moonora-night p { color:#bcb2cc; }
+.moonora-night section { position:relative; }
+.moonora-night section#start > div:first-child p:first-child,
+.moonora-night section > div > p:first-child { color:var(--moon-gold)!important; }
+.moonora-night section#start button,
+.moonora-night section button.rounded-full.bg-\[\#8170b6\],
+.moonora-night button.bg-\[\#8170b6\] { background:linear-gradient(115deg,#d9c18c,#a88955)!important; color:#171126!important; box-shadow:0 10px 30px rgba(190,157,99,.16); }
+.moonora-night section#start > div.grid button,
+.moonora-night section#start .grid button { background:rgba(255,255,255,.045)!important; border:1px solid rgba(218,195,146,.2)!important; color:#f4ecff!important; box-shadow:0 14px 34px rgba(0,0,0,.16); }
+.moonora-night section#start .grid button:hover { background:rgba(197,170,224,.12)!important; border-color:rgba(216,189,131,.55)!important; }
+.moonora-night section#start .grid button h3 { color:#f8f1ff!important; }
+.moonora-night section#start .grid button p { color:#b9adc9!important; }
+.moonora-night section#start > div.rounded-\[28px\],
+.moonora-night section#start .rounded-\[28px\],
+.moonora-night section#start .rounded-3xl.border { background:rgba(28,22,45,.82)!important; border-color:rgba(216,189,131,.2)!important; box-shadow:0 24px 70px rgba(0,0,0,.22); backdrop-filter:blur(16px); }
+.moonora-night textarea,.moonora-night input { background:#100d20!important; color:#fff!important; border-color:rgba(216,189,131,.25)!important; }
+.moonora-night textarea::placeholder,.moonora-night input::placeholder { color:#81758f!important; }
+.moonora-night label,.moonora-night strong { color:#eadfc9; }
+.moonora-night section .bg-white,
+.moonora-night header .bg-white,
+.moonora-night footer .bg-white { background:rgba(255,255,255,.07)!important; }
+.moonora-night section .bg-white\/55,.moonora-night section .bg-white\/50,.moonora-night section .bg-white\/70,.moonora-night section .bg-white\/80 { background:rgba(255,255,255,.045)!important; }
+.moonora-night section .text-\[\#8170b6\],.moonora-night section .text-\[\#8d79c8\],.moonora-night section .text-\[\#8875bd\] { color:#e0c68f!important; }
+.moonora-night section .border-white,.moonora-night section .border-\[\#eee9f4\] { border-color:rgba(216,189,131,.16)!important; }
+.moonora-night section .bg-\[\#d9d0f2\],.moonora-night section .from-\[\#d9d0f2\] { --tw-gradient-from:#54436f var(--tw-gradient-from-position)!important; --tw-gradient-to:rgb(84 67 111 / 0) var(--tw-gradient-to-position)!important; }
+.moonora-night section .to-\[\#9280c2\] { --tw-gradient-to:#b39160 var(--tw-gradient-to-position)!important; }
+.moonora-night footer { border-color:rgba(216,189,131,.16)!important; background:rgba(7,6,17,.72)!important; color:#958aa8!important; }
+.moonora-night footer p { color:#958aa8!important; }
+.moonora-night .fixed.inset-0.z-50 > div { background:#171126!important; border:1px solid rgba(216,189,131,.25); color:#fff; }
+.moonora-night .fixed.inset-0.z-50 label { color:#d8c9e7!important; }
+@media (max-width:640px) {
+  .moonora-night header { padding-top:16px!important; padding-bottom:16px!important; }
+  .moonora-night h1 { font-size:2.1rem; }
+  .moonora-night section#start { padding-top:2.5rem; }
+  .moonora-night section#start > div.rounded-\[28px\] { padding:1.1rem!important; }
+  .moonora-night section .flex.justify-center.gap-3 { flex-wrap:wrap; }
+}
