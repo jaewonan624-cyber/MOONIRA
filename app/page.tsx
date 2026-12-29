@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Sparkles, Moon, Heart, Coins, BriefcaseBusiness, Users, Stars, ArrowRight, RotateCcw, LockKeyhole, Menu, X } from "lucide-react";
 import { getSupabase } from "@/lib/supabase";
+import { tarotDeck, type TarotCard } from "@/lib/tarot-deck";
 
 const topics = [
   { name:"연애", icon:Heart, desc:"새로운 인연과 관계의 흐름" },
@@ -12,26 +13,13 @@ const topics = [
   { name:"인간관계", icon:Users, desc:"사람 사이의 거리와 균형" },
   { name:"종합운", icon:Stars, desc:"요즘 내 삶을 둘러싼 전체 흐름" },
 ];
-const deck = [
-  {name:"별",meaning:"희망, 회복, 가능성",symbol:"✧"},
-  {name:"여황제",meaning:"풍요, 돌봄, 성장",symbol:"♕"},
-  {name:"은둔자",meaning:"성찰, 기다림, 내면의 지혜",symbol:"☾"},
-  {name:"태양",meaning:"활력, 명료함, 기쁨",symbol:"☼"},
-  {name:"힘",meaning:"용기, 인내, 부드러운 자신감",symbol:"♌"},
-  {name:"절제",meaning:"균형, 조율, 천천히 맞추기",symbol:"⚖"},
-  {name:"연인",meaning:"선택, 교감, 가치의 일치",symbol:"♡"},
-  {name:"세계",meaning:"완성, 통합, 새로운 단계",symbol:"◎"},
-  {name:"운명의 수레바퀴",meaning:"변화, 순환, 전환점",symbol:"◉"},
-  {name:"마법사",meaning:"시작, 집중, 가능성을 현실로",symbol:"✦"},
-  {name:"달",meaning:"불확실함, 직감, 감정의 파도",symbol:"☽"},
-  {name:"정의",meaning:"균형, 책임, 객관적인 판단",symbol:"⚜"},
-];
-
 export default function Home() {
   const [topic,setTopic] = useState("연애");
   const [question,setQuestion] = useState("");
-  const [spread,setSpread] = useState("3장 리딩");
-  const [drawn,setDrawn] = useState<typeof deck>([]);
+  const [spread,setSpread] = useState("AI 자동 리딩");
+  const [sessionType,setSessionType] = useState<"first"|"additional">("first");
+  const [paymentMethod,setPaymentMethod] = useState<"kakaopay"|"bank">("kakaopay");
+  const [drawn,setDrawn] = useState<(TarotCard & { reversedDraw:boolean })[]>([]);
   const [reading,setReading] = useState("");
   const [loading,setLoading] = useState(false);
   const [stage,setStage] = useState<"home"|"draw"|"result">("home");
@@ -41,7 +29,8 @@ export default function Home() {
   const [authMessage,setAuthMessage] = useState("");
   const [userEmail,setUserEmail] = useState("");
   const [mobileMenu,setMobileMenu] = useState(false);
-  const count = spread === "1장 리딩" ? 1 : 3;
+  const count = spread === "AI 자동 리딩" ? (question.trim().length > 180 ? 7 : question.trim().length > 70 ? 5 : 3) : Number.parseInt(spread,10) || 3;
+  const price = sessionType === "first" ? 15000 : 20000;
 
   const selected = useMemo(() => drawn.slice(0,count),[drawn,count]);
 
@@ -50,14 +39,14 @@ export default function Home() {
     setReading(""); setDrawn([]); setStage("draw");
   }
   function shuffleCards() {
-    const shuffled = [...deck].sort(()=>Math.random()-.5);
-    setDrawn(shuffled.slice(0,count));
+    const shuffled = [...tarotDeck].sort(()=>Math.random()-.5);
+    setDrawn(shuffled.slice(0,count).map(card=>({...card,reversedDraw:Math.random()<0.5})));
   }
   async function makeReading() {
     if (selected.length !== count) return;
     setLoading(true);
     try {
-      const res = await fetch("/api/reading",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({topic,question,spread,cards:selected})});
+      const res = await fetch("/api/reading",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({topic,question,spread:`${count}장 리딩`,cards:selected.map(c=>({...c,meaning:c.reversedDraw?c.reversed:c.meaning,orientation:c.reversedDraw?"역방향":"정방향"}))})});
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "리딩에 실패했어요.");
       setReading(data.reading); setStage("result");
@@ -103,7 +92,7 @@ export default function Home() {
           <h1 className="text-4xl font-semibold leading-[1.25] tracking-tight md:text-6xl">마음이 복잡한 날,<br/><span className="text-[#8d79c8]">카드에게 물어보세요.</span></h1>
           <p className="mt-6 max-w-lg text-base leading-8 text-[#777087] md:text-lg">정답을 맞히기보다 내 마음을 들여다보는 시간.<br className="hidden md:block"/> AI 타로와 함께 지금의 고민을 차분히 정리해 보세요.</p>
           <button onClick={()=>document.getElementById("start")?.scrollIntoView({behavior:"smooth"})} className="mt-9 inline-flex items-center gap-3 rounded-full bg-[#8170b6] px-7 py-4 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(129,112,182,.25)] transition hover:-translate-y-0.5 hover:bg-[#6e5da4]">나의 타로 리딩 시작하기 <ArrowRight size={17}/></button>
-          <p className="mt-4 text-xs text-[#a19aad]">가벼운 무료 체험 · 나만의 질문으로 시작</p>
+          <p className="mt-4 text-xs text-[#a19aad]">첫 상담 15,000원 · 추가 상담 20,000원</p>
         </div>
         <div className="relative mx-auto flex w-full max-w-md items-center justify-center py-8">
           <div className="absolute h-72 w-72 rounded-full border border-[#e7def8] md:h-96 md:w-96"/>
@@ -124,19 +113,26 @@ export default function Home() {
           <div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="font-semibold">나의 질문</h3><p className="mt-1 text-xs text-[#9a93a6]">구체적으로 적을수록 생각을 정리하는 데 도움이 돼요.</p></div><span className="rounded-full bg-[#f3effa] px-3 py-1 text-xs text-[#8b7bb5]">{topic} 리딩</span></div>
           <textarea value={question} onChange={e=>setQuestion(e.target.value)} maxLength={500} placeholder="예) 요즘 새로운 만남을 시작해도 괜찮을까요? 지금 내가 생각해 봐야 할 점은 무엇일까요?" className="mt-5 min-h-32 w-full resize-y rounded-2xl border border-[#eeeaf4] bg-[#fcfbfe] p-4 text-sm leading-7 outline-none placeholder:text-[#b4afbd] focus:border-[#b8a8dc]"/>
           <div className="mt-2 flex items-center justify-between"><span className="text-[11px] text-[#aaa4b3]">개인정보나 실명 등 민감한 정보는 적지 않는 것을 권장해요.</span><span className="text-xs text-[#aaa4b3]">{question.length}/500</span></div>
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4"><div className="flex items-center gap-2 text-xs text-[#8f879d]">리딩 방식 <button onClick={()=>setSpread("1장 리딩")} className={`rounded-full px-4 py-2 ${spread==="1장 리딩"?"bg-[#eee9ff] text-[#7865b2]":"bg-[#f6f3f9]"}`}>1장</button><button onClick={()=>setSpread("3장 리딩")} className={`rounded-full px-4 py-2 ${spread==="3장 리딩"?"bg-[#eee9ff] text-[#7865b2]":"bg-[#f6f3f9]"}`}>3장</button></div><button onClick={begin} className="inline-flex items-center gap-2 rounded-full bg-[#8170b6] px-6 py-3 text-sm font-semibold text-white hover:bg-[#6e5da4]">카드 뽑기 <ArrowRight size={16}/></button></div>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4"><div className="flex items-center gap-2 text-xs text-[#8f879d]">카드 수 <button onClick={()=>setSpread("3장 리딩")} className={`rounded-full px-4 py-2 ${spread==="3장 리딩"?"bg-[#eee9ff] text-[#7865b2]":"bg-[#f6f3f9]"}`}>3장</button><button onClick={()=>setSpread("5장 리딩")} className={`rounded-full px-4 py-2 ${spread==="5장 리딩"?"bg-[#eee9ff] text-[#7865b2]":"bg-[#f6f3f9]"}`}>5장</button><button onClick={()=>setSpread("7장 리딩")} className={`rounded-full px-4 py-2 ${spread==="7장 리딩"?"bg-[#eee9ff] text-[#7865b2]":"bg-[#f6f3f9]"}`}>7장</button><button onClick={()=>setSpread("AI 자동 리딩")} className={`rounded-full px-4 py-2 ${spread==="AI 자동 리딩"?"bg-[#eee9ff] text-[#7865b2]":"bg-[#f6f3f9]"}`}>AI 자동</button><button onClick={()=>setSpread("1장 리딩") } className={`rounded-full px-4 py-2 ${spread==="1장 리딩"?"bg-[#eee9ff] text-[#7865b2]":"bg-[#f6f3f9]"}`}>1장</button></div><button onClick={begin} className="inline-flex items-center gap-2 rounded-full bg-[#8170b6] px-6 py-3 text-sm font-semibold text-white hover:bg-[#6e5da4]">카드 뽑기 <ArrowRight size={16}/></button></div>
         </div>
+          <div className="mt-7 rounded-2xl bg-[#f8f5fc] p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="font-semibold text-[#655b79]">상담 이용권</p><p className="mt-1 text-xs text-[#958da3]">첫 상담 15,000원 · 추가 상담 20,000원</p></div><strong className="text-xl text-[#806db7]">{price.toLocaleString("ko-KR")}원</strong></div>
+            <div className="mt-4 flex flex-wrap gap-2"><button onClick={()=>setSessionType("first")} className={`rounded-full px-4 py-2 text-xs ${sessionType==="first"?"bg-[#8170b6] text-white":"bg-white text-[#8170b6]"}`}>첫 상담</button><button onClick={()=>setSessionType("additional")} className={`rounded-full px-4 py-2 text-xs ${sessionType==="additional"?"bg-[#8170b6] text-white":"bg-white text-[#8170b6]"}`}>추가 상담</button></div>
+            <div className="mt-4 flex flex-wrap gap-2"><button onClick={()=>setPaymentMethod("kakaopay")} className={`rounded-xl border px-4 py-3 text-sm ${paymentMethod==="kakaopay"?"border-[#8170b6] bg-white":"border-transparent bg-white/60"}`}>카카오페이</button><button onClick={()=>setPaymentMethod("bank")} className={`rounded-xl border px-4 py-3 text-sm ${paymentMethod==="bank"?"border-[#8170b6] bg-white":"border-transparent bg-white/60"}`}>계좌이체</button></div>
+            <p className="mt-3 text-xs leading-5 text-[#9b93a8]">현재 결제는 테스트 화면입니다. 카카오페이 가맹점 승인과 계좌 정보 등록 전에는 실제 결제가 진행되지 않습니다.</p>
+            <a href={process.env.NEXT_PUBLIC_KAKAO_CHANNEL_URL || "#"} target="_blank" rel="noreferrer" className="mt-4 inline-flex rounded-full border border-[#e8e0f2] bg-white px-4 py-2 text-xs font-medium text-[#8170b6]">MOONORA 카카오톡 상담 문의 ↗</a>
+          </div>
       </section>
       <section id="how" className="border-y border-[#eee9f4] bg-white/55 py-20"><div className="mx-auto max-w-5xl px-5 md:px-8"><div className="text-center"><p className="text-xs tracking-[.25em] text-[#9888c4]">HOW IT WORKS</p><h2 className="mt-3 text-3xl font-semibold">세 단계면 충분해요</h2></div><div className="mt-12 grid gap-8 md:grid-cols-3">{[{n:"01",t:"고민을 적어요",d:"지금 마음에 걸리는 질문을 편하게 적어주세요.",i:"✎"},{n:"02",t:"카드를 선택해요",d:"직접 카드를 뽑고 상징을 살펴봅니다.",i:"✧"},{n:"03",t:"나만의 리딩을 받아요",d:"AI가 카드의 상징과 질문을 연결해 해석해요.",i:"☾"}].map(x=><div key={x.n} className="text-center"><div className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-[#f0ebfa] text-3xl text-[#8b79be]">{x.i}</div><p className="mt-5 text-xs tracking-widest text-[#a79abf]">{x.n}</p><h3 className="mt-2 font-semibold">{x.t}</h3><p className="mt-2 text-sm leading-6 text-[#8d8699]">{x.d}</p></div>)}</div></div></section>
       <section id="about" className="mx-auto max-w-4xl px-5 py-20 text-center"><Sparkles className="mx-auto text-[#a18ecf]"/><h2 className="mt-4 text-2xl font-semibold">타로는 답을 정해주는 도구가 아니라,<br/>나를 돌아보는 작은 계기예요.</h2><p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#898295]">MOONORA은 타로 카드의 상징을 바탕으로 생각을 정리하도록 돕는 자기성찰 콘텐츠입니다. 중요한 의료·법률·금융 결정은 전문가의 도움과 객관적인 정보를 함께 확인해 주세요.</p></section>
     </>}
 
-    {stage==="draw" && <section className="mx-auto max-w-4xl px-5 pb-28 pt-10 md:px-8"><button onClick={()=>setStage("home")} className="text-sm text-[#91899f]">← 질문 수정하기</button><div className="mt-8 text-center"><p className="text-xs tracking-[.25em] text-[#9888c4]">PICK YOUR CARDS</p><h1 className="mt-3 text-3xl font-semibold">마음이 끌리는 카드를 골라보세요</h1><p className="mt-3 text-sm text-[#8b849d]">질문을 떠올리며 아래 버튼을 눌러 카드를 펼쳐주세요.</p><div className="mt-3 inline-flex rounded-full bg-white px-4 py-2 text-xs text-[#8170b6]">{topic} · {spread}</div></div>
-      <div className="mt-12 flex min-h-64 flex-wrap justify-center gap-4">{drawn.length===0?Array.from({length:count}).map((_,i)=><div key={i} className="grid h-60 w-40 place-items-center rounded-2xl border border-dashed border-[#cfc4e4] bg-white/50 text-4xl text-[#b2a4d1]">✧</div>):drawn.map((c,i)=><div key={c.name} className="flex h-60 w-40 flex-col items-center justify-center rounded-2xl border border-white bg-gradient-to-br from-[#d9d0f2] to-[#9280c2] text-white shadow-soft"><span className="text-5xl">{c.symbol}</span><span className="mt-7 text-sm tracking-widest">{c.name}</span><span className="mt-2 text-[10px] opacity-80">{i+1} / {count}</span></div>)}</div>
+    {stage==="draw" && <section className="mx-auto max-w-4xl px-5 pb-28 pt-10 md:px-8"><button onClick={()=>setStage("home")} className="text-sm text-[#91899f]">← 질문 수정하기</button><div className="mt-8 text-center"><p className="text-xs tracking-[.25em] text-[#9888c4]">PICK YOUR CARDS</p><h1 className="mt-3 text-3xl font-semibold">78장의 카드 중 무작위로 카드를 뽑아요</h1><p className="mt-3 text-sm text-[#8b849d]">질문을 떠올리며 아래 버튼을 눌러 78장 전체 덱에서 중복 없이 무작위로 선택합니다.</p><div className="mt-3 inline-flex rounded-full bg-white px-4 py-2 text-xs text-[#8170b6]">{topic} · {spread}</div></div>
+      <div className="mt-12 flex min-h-64 flex-wrap justify-center gap-4">{drawn.length===0?Array.from({length:count}).map((_,i)=><div key={i} className="grid h-60 w-40 place-items-center rounded-2xl border border-dashed border-[#cfc4e4] bg-white/50 text-4xl text-[#b2a4d1]">✧</div>):drawn.map((c,i)=><div key={c.name} className="flex h-60 w-40 flex-col items-center justify-center rounded-2xl border border-white bg-gradient-to-br from-[#d9d0f2] to-[#9280c2] text-white shadow-soft"><span className="text-5xl">{c.symbol}</span><span className="mt-7 text-sm tracking-widest">{c.name}</span><span className="mt-2 text-[10px] opacity-80">{c.reversedDraw?"역방향":"정방향"}</span><span className="mt-1 text-[10px] opacity-80">{i+1} / {count}</span></div>)}</div>
       <div className="mt-9 text-center">{drawn.length===0?<button onClick={shuffleCards} className="rounded-full bg-[#8170b6] px-8 py-4 text-sm font-semibold text-white">카드 펼치기 ✧</button>:<><p className="text-sm text-[#8170b6]">카드가 선택되었어요. 이제 AI 리딩을 받아볼까요?</p><button disabled={loading} onClick={makeReading} className="mt-5 rounded-full bg-[#8170b6] px-8 py-4 text-sm font-semibold text-white disabled:opacity-50">{loading?"리딩을 준비하고 있어요...":"내 카드 해석하기 →"}</button><button onClick={shuffleCards} className="ml-3 rounded-full bg-white px-6 py-4 text-sm text-[#8170b6]">다시 뽑기</button></>}</div>
     </section>}
 
-    {stage==="result" && <section className="mx-auto max-w-3xl px-5 pb-28 pt-10 md:px-8"><div className="text-center"><p className="text-xs tracking-[.25em] text-[#9888c4]">YOUR TAROT MESSAGE</p><h1 className="mt-3 text-3xl font-semibold">오늘의 리딩</h1><p className="mt-3 text-sm text-[#8b849d]">카드의 메시지를 천천히 읽어보세요.</p></div><div className="mt-9 flex justify-center gap-3">{selected.map(c=><div key={c.name} className="flex h-40 w-28 flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-[#d9d0f2] to-[#9280c2] text-white shadow-soft"><span className="text-4xl">{c.symbol}</span><span className="mt-4 text-xs">{c.name}</span></div>)}</div><div className="mt-8 rounded-[28px] border border-white bg-white p-6 shadow-soft md:p-9"><div className="mb-5 flex items-center gap-2 text-sm font-semibold text-[#8875bd]"><Sparkles size={16}/> {topic} 리딩</div><div className="whitespace-pre-wrap text-sm leading-8 text-[#5f596c]">{reading}</div></div><div className="mt-7 flex flex-wrap justify-center gap-3"><button onClick={()=>{setStage("home");setQuestion("");setReading("");}} className="rounded-full bg-[#8170b6] px-7 py-3 text-sm font-semibold text-white">새로운 질문하기</button><button onClick={()=>{navigator.clipboard?.writeText(reading);alert("리딩 내용을 복사했어요.");}} className="rounded-full border border-[#e5deef] bg-white px-7 py-3 text-sm text-[#8170b6]">결과 복사하기</button></div></section>}
+    {stage==="result" && <section className="mx-auto max-w-3xl px-5 pb-28 pt-10 md:px-8"><div className="text-center"><p className="text-xs tracking-[.25em] text-[#9888c4]">YOUR TAROT MESSAGE</p><h1 className="mt-3 text-3xl font-semibold">오늘의 리딩</h1><p className="mt-2 text-xs text-[#9b93a8]">78장 덱 · {count}장 선택</p><p className="mt-3 text-sm text-[#8b849d]">카드의 메시지를 천천히 읽어보세요.</p></div><div className="mt-9 flex justify-center gap-3">{selected.map(c=><div key={c.name} className="flex h-40 w-28 flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-[#d9d0f2] to-[#9280c2] text-white shadow-soft"><span className="text-4xl">{c.symbol}</span><span className="mt-4 text-xs">{c.name}</span><span className="mt-1 text-[9px]">{c.reversedDraw?"역방향":"정방향"}</span></div>)}</div><div className="mt-8 rounded-[28px] border border-white bg-white p-6 shadow-soft md:p-9"><div className="mb-5 flex items-center gap-2 text-sm font-semibold text-[#8875bd]"><Sparkles size={16}/> {topic} 리딩</div><div className="whitespace-pre-wrap text-sm leading-8 text-[#5f596c]">{reading}</div></div><div className="mt-7 flex flex-wrap justify-center gap-3"><button onClick={()=>{setStage("home");setQuestion("");setReading("");}} className="rounded-full bg-[#8170b6] px-7 py-3 text-sm font-semibold text-white">새로운 질문하기</button><button onClick={()=>{navigator.clipboard?.writeText(reading);alert("리딩 내용을 복사했어요.");}} className="rounded-full border border-[#e5deef] bg-white px-7 py-3 text-sm text-[#8170b6]">결과 복사하기</button></div></section>}
 
     <footer className="border-t border-[#eee9f4] bg-white/50 px-5 py-9 text-center text-xs leading-6 text-[#a29baa]"><p className="font-semibold tracking-[.2em] text-[#8b7bb5]">MOONORA</p><p className="mt-2">타로는 오락 및 자기성찰을 위한 콘텐츠이며 미래를 보장하지 않습니다.</p><p>중요한 의사결정은 신뢰할 수 있는 정보와 전문가의 조언을 함께 확인하세요.</p><p className="mt-3">© 2026 MOONORA. All rights reserved.</p></footer>
 
