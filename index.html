@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="MOONORA에서 연애, 재회, 금전, 직장, 인간관계 고민을 타로 카드와 함께 차분히 살펴보세요.">
+<meta name="theme-color" content="#fbf9ff">
+<title>MOONORA | 오늘의 마음을 읽는 시간</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Manrope:wght@400;500;600;700&display=swap');
+:root{--ink:#29243b;--muted:#827b91;--purple:#8170b6;--line:#ece7f4;--bg:#fbf9ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Gowun Dodum',sans-serif}
+button,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 25px}
+header{height:86px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}.brandicon{height:42px;width:42px;border-radius:15px;background:#eee9ff;color:#7965b6;display:grid;place-items:center;font-size:23px}
+.brandname{font:600 16px Manrope,sans-serif;letter-spacing:3px}.tagline{font:10px Manrope,sans-serif;letter-spacing:2px;color:#9b94a8;margin-top:4px}
+nav{display:flex;gap:30px}nav a{font-size:13px;color:var(--muted);text-decoration:none}
+.actions{display:flex;gap:10px}.ghost,.primary,.secondary{border:0;border-radius:30px;padding:12px 20px;font-size:13px}.ghost{background:transparent;color:#746b88}.primary{background:var(--purple);color:white;box-shadow:0 10px 25px #8170b633}.primary:hover{background:#6f5ea5}.secondary{background:white;border:1px solid var(--line);color:var(--purple)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px;padding:72px 0 90px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:30px;padding:9px 15px;color:#8b79be;font-size:12px}
+h1{font-size:clamp(38px,5vw,62px);line-height:1.28;letter-spacing:-2px;margin:23px 0 18px;font-weight:600}h1 em{font-style:normal;color:#8d79c8}
+.lead{font-size:16px;line-height:2;color:var(--muted)}.hero .primary{margin-top:25px;padding:16px 25px}
+.smallnote{font-size:11px;color:#aaa4b3;margin-top:15px}
+.art{height:410px;position:relative;display:grid;place-items:center}.orbit{position:absolute;border:1px solid #e6def3;border-radius:50%;width:350px;height:350px}.orbit.two{width:285px;height:285px;border-style:dashed}
+.tarotcard{width:190px;height:290px;border-radius:27px;background:linear-gradient(145deg,#d9d0f2,#9180c2);box-shadow:0 28px 60px #53418440;transform:rotate(-9deg);border:1px solid white;display:flex;align-items:center;justify-content:center;flex-direction:column;color:white;position:relative}.tarotcard:before{content:"";position:absolute;inset:10px;border:1px solid #ffffff88;border-radius:19px}.moon{font-size:72px}.cardlabel{font:11px Manrope,sans-serif;letter-spacing:4px;margin-top:20px}.float{position:absolute;background:#ffffffdf;border:1px solid white;border-radius:17px;padding:15px;color:#a18ecf;font-size:27px;box-shadow:0 12px 35px #49366c16}.f1{right:8%;top:45px}.f2{left:7%;bottom:55px;color:#bd91b0}
+section{scroll-margin-top:25px}.section{padding:70px 0 90px}.sectionhead{text-align:center;margin-bottom:35px}.eyebrow{font:11px Manrope,sans-serif;letter-spacing:3px;color:#9888c4}.sectionhead h2{font-size:31px;margin:12px 0}.sectionhead p{font-size:13px;color:#938ca0}
+.topicgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.topic{background:#ffffffa8;border:1px solid white;border-radius:22px;padding:20px;text-align:left;transition:.2s}.topic:hover,.topic.active{background:white;border-color:#b9a9df;box-shadow:0 12px 35px #49366c12}.topicicon{width:43px;height:43px;background:#f2eef9;border-radius:15px;display:grid;place-items:center;color:#8a78bd;font-size:21px}.topic strong{display:block;margin-top:14px;font-size:15px}.topic small{display:block;margin-top:5px;color:#9891a3;font-size:11px}
+.questionbox{background:#fff;border:1px solid white;border-radius:27px;padding:28px;margin-top:20px;box-shadow:0 18px 55px #49366c0d}.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px}.qtop strong{font-size:16px}.qtop small{display:block;color:#9a93a6;font-size:11px;margin-top:6px}.topicbadge{background:#f3effa;color:#8b7bb5;padding:8px 12px;border-radius:20px;font-size:11px;white-space:nowrap}
+textarea{width:100%;min-height:120px;resize:vertical;margin-top:20px;border:1px solid #eeeaf4;border-radius:17px;background:#fcfbfe;padding:15px;outline:none;font-size:13px;line-height:1.8;color:var(--ink)}textarea:focus{border-color:#b8a8dc}.qfoot{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px;color:#aaa4b3;font-size:10px}.controls{display:flex;align-items:center;gap:9px;margin-top:23px;flex-wrap:wrap}.controls .spacer{flex:1}.toggle{border:0;border-radius:22px;background:#f6f3f9;padding:9px 15px;font-size:12px;color:#8170b6}.toggle.active{background:#eee9ff}
+.how{background:#ffffff80;border-block:1px solid var(--line)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;text-align:center}.stepicon{height:65px;width:65px;border-radius:22px;background:#f0ebfa;color:#8b79be;display:grid;place-items:center;font-size:28px;margin:auto}.step small{display:block;color:#a79abf;font:11px Manrope,sans-serif;letter-spacing:2px;margin-top:18px}.step strong{display:block;margin-top:8px}.step p{font-size:12px;line-height:1.8;color:#8d8699}
+.about{text-align:center;padding:80px 0}.about h2{font-size:25px;line-height:1.6}.about p{max-width:650px;margin:20px auto;color:#898295;font-size:12px;line-height:2}
+footer{border-top:1px solid var(--line);background:#ffffff80;text-align:center;padding:30px 15px;color:#a29baa;font-size:10px;line-height:1.9}footer b{font:600 12px Manrope,sans-serif;letter-spacing:3px;color:#8b7bb5}
+.hidden{display:none!important}.panel{max-width:800px;margin:45px auto 100px;padding:0 20px}.back{background:none;border:0;color:#91899f;font-size:13px}.center{text-align:center}.center h2{font-size:29px}.center p{color:var(--muted);font-size:13px;line-height:1.8}.drawrow{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin:38px 0}.backcard,.frontcard{width:150px;height:220px;border-radius:18px;display:flex;align-items:center;justify-content:center;flex-direction:column}.backcard{border:1px dashed #cfc4e4;background:#ffffff88;color:#b2a4d1;font-size:42px}.frontcard{background:linear-gradient(145deg,#d9d0f2,#9180c2);color:white;box-shadow:0 15px 35px #53418425}.frontcard span:first-child{font-size:43px}.frontcard span:last-child{font-size:12px;margin-top:20px}.center button{margin:6px}.resultbox{white-space:pre-wrap;background:white;border:1px solid var(--line);border-radius:25px;padding:28px;line-height:2;font-size:14px;color:#5f596c;margin-top:25px}
+@media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;padding:45px 0 55px}.art{height:320px;grid-row:1}.orbit{width:285px;height:285px}.orbit.two{width:230px;height:230px}.tarotcard{width:155px;height:240px}.moon{font-size:58px}.hero .copy{text-align:center}.lead{font-size:14px}.topicgrid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr;gap:35px}.section{padding:55px 0}.qfoot{align-items:flex-start}.questionbox{padding:20px}.controls .spacer{display:none}.controls{justify-content:space-between}}
+@media(max-width:430px){.wrap{padding:0 17px}.actions .ghost{display:none}.brandname{font-size:14px}.topic{padding:15px}.topic small{font-size:10px}h1{font-size:39px}.qtop{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<a class="brand" href="#" onclick="goHome();return false"><span class="brandicon">☾</span><span><span class="brandname">MOONORA</span><span class="tagline">A MOMENT FOR YOURSELF</span></span></a>
+<nav><a href="#how">이용 방법</a><a href="#about">타로룸 소개</a></nav>
+<div class="actions"><button class="ghost" onclick="alert('회원가입 기능은 정식 서비스 연결 단계에서 활성화됩니다.')">로그인</button><button class="primary" onclick="alert('회원가입 기능은 정식 서비스 연결 단계에서 활성화됩니다.')">무료로 시작하기</button></div>
+</header>
+<main id="home">
+<section class="wrap hero">
+<div class="copy"><span class="pill">✧ 오늘의 마음을 읽는 시간</span><h1>마음이 복잡한 날,<br><em>카드에게 물어보세요.</em></h1><p class="lead">정답을 맞히기보다 내 마음을 들여다보는 시간.<br>AI 타로와 함께 지금의 고민을 차분히 정리해 보세요.</p><button class="primary" onclick="document.querySelector('#start').scrollIntoView({behavior:'smooth'})">나의 타로 리딩 시작하기　→</button><p class="smallnote">가벼운 무료 체험 · 나만의 질문으로 시작</p></div>
+<div class="art"><div class="orbit"></div><div class="orbit two"></div><div class="tarotcard"><div class="moon">☾</div><div class="cardlabel">THE MOON</div><div style="font:10px Manrope;margin-top:9px;letter-spacing:2px">XVIII · INTUITION</div><div style="position:absolute;bottom:22px">✧　✦　✧</div></div><div class="float f1">✧</div><div class="float f2">♡</div></div>
+</section>
+<section class="wrap section" id="start">
+<div class="sectionhead"><div class="eyebrow">YOUR QUESTION, YOUR CARDS</div><h2>어떤 이야기가 궁금한가요?</h2><p>마음이 향하는 주제를 골라주세요.</p></div>
+<div class="topicgrid" id="topics">
+<button class="topic active" data-topic="연애"><span class="topicicon">♡</span><strong>연애</strong><small>새로운 인연과 관계의 흐름</small></button>
+<button class="topic" data-topic="재회"><span class="topicicon">↺</span><strong>재회</strong><small>다시 이어질 관계와 나의 마음</small></button>
+<button class="topic" data-topic="금전"><span class="topicicon">♧</span><strong>금전</strong><small>소비 습관과 재정의 방향</small></button>
+<button class="topic" data-topic="직장"><span class="topicicon">✧</span><strong>직장</strong><small>일과 커리어의 고민</small></button>
+<button class="topic" data-topic="인간관계"><span class="topicicon">♧</span><strong>인간관계</strong><small>사람 사이의 거리와 균형</small></button>
+<button class="topic" data-topic="종합운"><span class="topicicon">☼</span><strong>종합운</strong><small>요즘 내 삶의 전체 흐름</small></button>
+</div>
+<div class="questionbox"><div class="qtop"><div><strong>나의 질문</strong><small>구체적으로 적을수록 생각을 정리하는 데 도움이 돼요.</small></div><span class="topicbadge" id="topicbadge">연애 리딩</span></div>
+<textarea id="question" maxlength="500" placeholder="예) 요즘 새로운 만남을 시작해도 괜찮을까요? 지금 내가 생각해 봐야 할 점은 무엇일까요?"></textarea>
+<div class="qfoot"><span>개인정보나 실명 등 민감한 정보는 적지 않는 것을 권장해요.</span><span id="count">0/500</span></div>
+<div class="controls"><span style="font-size:12px;color:#8f879d">리딩 방식</span><button class="toggle" data-spread="1">1장</button><button class="toggle active" data-spread="3">3장</button><span class="spacer"></span><button class="primary" onclick="begin()">카드 뽑기　→</button></div></div>
+</section>
+<section class="how section" id="how"><div class="wrap"><div class="sectionhead"><div class="eyebrow">HOW IT WORKS</div><h2>세 단계면 충분해요</h2></div><div class="steps"><div class="step"><div class="stepicon">✎</div><small>01</small><strong>고민을 적어요</strong><p>지금 마음에 걸리는 질문을 편하게 적어주세요.</p></div><div class="step"><div class="stepicon">✧</div><small>02</small><strong>카드를 선택해요</strong><p>직접 카드를 뽑고 상징을 살펴봅니다.</p></div><div class="step"><div class="stepicon">☾</div><small>03</small><strong>나만의 리딩을 받아요</strong><p>AI가 카드의 상징과 질문을 연결해 해석해요.</p></div></div></div></section>
+<section class="wrap about" id="about"><div style="font-size:24px;color:#a18ecf">✧</div><h2>타로는 답을 정해주는 도구가 아니라,<br>나를 돌아보는 작은 계기예요.</h2><p>MOONORA은 타로 카드의 상징을 바탕으로 생각을 정리하도록 돕는 자기성찰 콘텐츠입니다. 중요한 의료·법률·금융 결정은 전문가의 도움과 객관적인 정보를 함께 확인해 주세요.</p></section>
+</main>
+<section id="draw" class="panel hidden"><button class="back" onclick="show('home')">← 질문 수정하기</button><div class="center"><div class="eyebrow" style="margin-top:35px">PICK YOUR CARDS</div><h2>마음이 끌리는 카드를 골라보세요</h2><p>질문을 떠올리며 아래 버튼을 눌러 카드를 펼쳐주세요.</p><p id="drawtopic"></p></div><div class="drawrow" id="drawrow"></div><div class="center"><button class="primary" id="drawbtn" onclick="drawCards()">카드 펼치기 ✧</button><button class="secondary hidden" id="againbtn" onclick="drawCards()">다시 뽑기</button><button class="primary hidden" id="interpretbtn" onclick="interpret()">내 카드 해석하기 →</button></div></section>
+<section id="result" class="panel hidden"><div class="center"><div class="eyebrow">YOUR TAROT MESSAGE</div><h2>오늘의 리딩</h2><p>카드의 메시지를 천천히 읽어보세요.</p></div><div class="drawrow" id="resultcards"></div><div class="resultbox" id="resulttext"></div><div class="center" style="margin-top:25px"><button class="primary" onclick="newQuestion()">새로운 질문하기</button></div></section>
+<footer><b>MOONORA</b><p>타로는 오락 및 자기성찰을 위한 콘텐츠이며 미래를 보장하지 않습니다.<br>중요한 의사결정은 신뢰할 수 있는 정보와 전문가의 조언을 함께 확인하세요.</p><p>© 2026 MOONORA. All rights reserved.</p></footer>
+<script>
+const deck=[["별","희망, 회복, 가능성","✧"],["여황제","풍요, 돌봄, 성장","♕"],["은둔자","성찰, 기다림, 내면의 지혜","☾"],["태양","활력, 명료함, 기쁨","☼"],["힘","용기, 인내, 부드러운 자신감","♌"],["절제","균형, 조율, 천천히 맞추기","⚖"],["연인","선택, 교감, 가치의 일치","♡"],["세계","완성, 통합, 새로운 단계","◎"],["운명의 수레바퀴","변화, 순환, 전환점","◉"],["마법사","시작, 집중, 가능성을 현실로","✦"],["달","불확실함, 직감, 감정의 파도","☽"],["정의","균형, 책임, 객관적인 판단","⚜"]];
+let topic="연애",spread=3,selected=[];
+document.querySelectorAll('.topic').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.topic').forEach(x=>x.classList.remove('active'));b.classList.add('active');topic=b.dataset.topic;document.querySelector('#topicbadge').textContent=topic+' 리딩'}));
+document.querySelector('#question').addEventListener('input',e=>document.querySelector('#count').textContent=e.target.value.length+'/500');
+document.querySelectorAll('[data-spread]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-spread]').forEach(x=>x.classList.remove('active'));b.classList.add('active');spread=Number(b.dataset.spread)}));
+function show(id){['home','draw','result'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'})}
+function goHome(){show('home')}
+function begin(){let q=document.querySelector('#question').value.trim();if(q.length<3){alert('고민이나 궁금한 점을 세 글자 이상 적어주세요.');return}document.querySelector('#drawtopic').textContent=topic+' · '+spread+'장 리딩';document.querySelector('#drawrow').innerHTML=Array.from({length:spread},()=>'<div class="backcard">✧</div>').join('');document.querySelector('#drawbtn').classList.remove('hidden');document.querySelector('#againbtn').classList.add('hidden');document.querySelector('#interpretbtn').classList.add('hidden');show('draw')}
+function drawCards(){selected=[...deck].sort(()=>Math.random()-.5).slice(0,spread);document.querySelector('#drawrow').innerHTML=selected.map(c=>`<div class="frontcard"><span>${c[2]}</span><span>${c[0]}</span></div>`).join('');document.querySelector('#drawbtn').classList.add('hidden');document.querySelector('#againbtn').classList.remove('hidden');document.querySelector('#interpretbtn').classList.remove('hidden')}
+function interpret(){let q=document.querySelector('#question').value.trim();document.querySelector('#resultcards').innerHTML=selected.map(c=>`<div class="frontcard"><span>${c[2]}</span><span>${c[0]}</span></div>`).join('');let names=selected.map(c=>c[0]).join(', ');let body=`[체험용 미리보기 리딩]\\n\\n질문: ${q}\\n\\n선택한 카드: ${names}\\n\\n이번 카드들은 지금의 상황을 한 가지 시선으로만 단정하기보다, 여러 가능성을 차분히 살펴보라고 이야기하는 상징으로 읽어볼 수 있어요.\\n\\n카드의 키워드\\n${selected.map((c,i)=>`${i+1}. ${c[0]} — ${c[1]}`).join('\\n')}\\n\\n지금 해볼 수 있는 작은 행동\\n1. 내가 진짜 원하는 결과가 무엇인지 한 문장으로 적어보세요.\\n2. 상대나 환경의 반응을 추측하기보다 확인 가능한 사실을 구분해 보세요.\\n3. 오늘 당장 할 수 있는 가장 작은 행동 하나를 정해보세요.\\n\\n마음에 남길 한마디\\n답을 서두르지 않아도 괜찮아요. 내 마음을 이해하는 것부터 시작해 보세요.\\n\\n※ 현재 화면은 디자인·흐름 확인용 데모입니다. 실제 AI 맞춤 해석은 서버 API 연결 후 활성화됩니다.`;document.querySelector('#resulttext').textContent=body;show('result')}
+function newQuestion(){document.querySelector('#question').value='';document.querySelector('#count').textContent='0/500';show('home');document.querySelector('#start').scrollIntoView({behavior:'smooth'})}
+</script>
+</body></html>
